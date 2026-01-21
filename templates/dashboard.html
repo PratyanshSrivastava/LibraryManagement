@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Library System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Dashboard</h1>
+    <p class="subtitle">Welcome, {{ session.get('username', 'Admin') }}!</p>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-card action-card">
+            <div class="card-icon">📤</div>
+            <h2>Issue a Book</h2>
+            <p>Create a new book issue entry</p>
+            <a href="{{ url_for('issue_step1') }}" class="btn btn-primary">
+                Start Issuance
+            </a>
+        </div>
+
+        <div class="dashboard-card action-card">
+            <div class="card-icon">📋</div>
+            <h2>Issued Books</h2>
+            <p>View and manage issued books</p>
+            <a href="{{ url_for('issued_books') }}" class="btn btn-primary">
+                View Books
+            </a>
+        </div>
+
+        <div class="dashboard-card action-card">
+            <div class="card-icon">⏱️</div>
+            <h2>Extend Due Date</h2>
+            <p>Extend loan period for a book</p>
+            <a href="{{ url_for('issued_books') }}" class="btn btn-primary">
+                Manage Extensions
+            </a>
+        </div>
+
+        <div class="dashboard-card action-card">
+            <div class="card-icon">⚙️</div>
+            <h2>Settings</h2>
+            <p>Configure system parameters</p>
+            <a href="{{ url_for('settings') }}" class="btn btn-primary">
+                Configure
+            </a>
+        </div>
+    </div>
+
+    <section class="quick-stats">
+        <h2>Quick Overview</h2>
+        <p class="stats-note">Detailed metrics available in Issued Books section.</p>
+    </section>
+</div>
+{% endblock %}

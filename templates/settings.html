@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - Library System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Settings</h1>
+    <p class="subtitle">Configure system parameters and admin account</p>
+
+    <div class="settings-tabs">
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="switchTab(event, 'configuration')">Configuration</button>
+            <button class="tab-btn" onclick="switchTab(event, 'password')">Change Password</button>
+        </div>
+
+        <!-- Configuration Tab -->
+        <div id="configuration" class="tab-content active">
+            <div class="form-card">
+                <h2>System Configuration</h2>
+                <form method="POST" class="form">
+                    <input type="hidden" name="action" value="update_config">
+
+                    <div class="form-section">
+                        <h3>Fine & Loan Settings</h3>
+                        <div class="form-group">
+                            <label for="fine_per_day" class="form-label">Fine Per Day (₹) *</label>
+                            <input 
+                                type="number" 
+                                id="fine_per_day" 
+                                name="fine_per_day" 
+                                class="form-input" 
+                                value="{{ config.get('fine_per_day', '5') }}"
+                                step="0.5"
+                                min="0"
+                                required
+                            >
+                            <small class="form-help">Amount charged per overdue day</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="default_loan_days" class="form-label">Default Loan Days *</label>
+                            <input 
+                                type="number" 
+                                id="default_loan_days" 
+                                name="default_loan_days" 
+                                class="form-input" 
+                                value="{{ config.get('default_loan_days', '14') }}"
+                                min="1"
+                                max="60"
+                                required
+                            >
+                            <small class="form-help">Default borrowing period in days</small>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Email Notifications</h3>
+                        <div class="form-group checkbox">
+                            <input 
+                                type="checkbox" 
+                                id="email_enabled" 
+                                name="email_enabled" 
+                                class="form-checkbox"
+                                {% if config.get('email_enabled') == '1' %}checked{% endif %}
+                            >
+                            <label for="email_enabled" class="form-label">Enable Email Notifications</label>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email_to" class="form-label">Recipient Email</label>
+                            <input 
+                                type="email" 
+                                id="email_to" 
+                                name="email_to" 
+                                class="form-input" 
+                                value="{{ config.get('email_to', 'admin@example.com') }}"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>SMTP Configuration</h3>
+                        <p class="form-help-text">Configure only if email notifications are enabled. Credentials are stored securely.</p>
+
+                        <div class="form-group">
+                            <label for="smtp_host" class="form-label">SMTP Host</label>
+                            <input 
+                                type="text" 
+                                id="smtp_host" 
+                                name="smtp_host" 
+                                class="form-input" 
+                                placeholder="smtp.gmail.com"
+                                value="{{ config.get('smtp_host', '') }}"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="smtp_port" class="form-label">SMTP Port</label>
+                            <input 
+                                type="number" 
+                                id="smtp_port" 
+                                name="smtp_port" 
+                                class="form-input" 
+                                value="{{ config.get('smtp_port', '587') }}"
+                                min="1"
+                                max="65535"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="smtp_user" class="form-label">SMTP Username</label>
+                            <input 
+                                type="text" 
+                                id="smtp_user" 
+                                name="smtp_user" 
+                                class="form-input" 
+                                placeholder="your-email@gmail.com"
+                                value="{{ config.get('smtp_user', '') }}"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="smtp_password" class="form-label">SMTP Password</label>
+                            <input 
+                                type="password" 
+                                id="smtp_password" 
+                                name="smtp_password" 
+                                class="form-input" 
+                                placeholder="Leave blank to keep existing password"
+                            >
+                            <small class="form-help">Leave blank to keep the current password</small>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Configuration</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Password Tab -->
+        <div id="password" class="tab-content">
+            <div class="form-card">
+                <h2>Change Admin Password</h2>
+                <form method="POST" class="form">
+                    <input type="hidden" name="action" value="change_password">
+
+                    <div class="form-group">
+                        <label for="old_password" class="form-label">Current Password *</label>
+                        <input 
+                            type="password" 
+                            id="old_password" 
+                            name="old_password" 
+                            class="form-input" 
+                            required
+                            autocomplete="current-password"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new_password" class="form-label">New Password *</label>
+                        <input 
+                            type="password" 
+                            id="new_password" 
+                            name="new_password" 
+                            class="form-input" 
+                            required
+                            autocomplete="new-password"
+                        >
+                        <small class="form-help">Minimum 6 characters</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_password" class="form-label">Confirm Password *</label>
+                        <input 
+                            type="password" 
+                            id="confirm_password" 
+                            name="confirm_password" 
+                            class="form-input" 
+                            required
+                            autocomplete="new-password"
+                        >
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Update Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+function switchTab(evt, tabName) {
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabContents.forEach(tab => tab.classList.remove('active'));
+    
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    tabButtons.forEach(btn => btn.classList.remove('active'));
+    
+    document.getElementById(tabName).classList.add('active');
+    evt.currentTarget.classList.add('active');
+}
+</script>
+{% endblock %}

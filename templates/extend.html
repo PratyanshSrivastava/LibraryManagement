@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Extend Book Loan{% endblock %}
+
+{% block content %}
+<div class="container form-container">
+    <div class="form-card">
+        <h1>Extend Due Date</h1>
+
+        <div class="info-section">
+            <h2>Current Issue Details</h2>
+            <div class="info-box">
+                <p><strong>Book Title:</strong> {{ book.book_title }}</p>
+                <p><strong>ISBN:</strong> {{ book.isbn_no }}</p>
+                <p><strong>Student Admission:</strong> {{ book.addm_no }}</p>
+                <p><strong>Issue Date:</strong> {{ book.issue_date.strftime('%Y-%m-%d') if book.issue_date else 'N/A' }}</p>
+                <p><strong>Current Due Date:</strong> {{ book.return_date.strftime('%Y-%m-%d') if book.return_date else 'N/A' }}</p>
+                {% if book.extended_date %}
+                <p><strong>Last Extended:</strong> {{ book.extended_date.strftime('%Y-%m-%d %H:%M') }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <form method="POST" class="form">
+            <div class="form-group">
+                <label for="extension_days" class="form-label">Extension Days *</label>
+                <input 
+                    type="number" 
+                    id="extension_days" 
+                    name="extension_days" 
+                    class="form-input" 
+                    min="1" 
+                    max="30"
+                    value="7"
+                    required
+                >
+                <small class="form-help">1-30 days (default: 7 days)</small>
+            </div>
+
+            <div class="form-group">
+                <div class="info-text">
+                    <p>New due date will be calculated based on current due date plus extension days.</p>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Extend Due Date</button>
+                <a href="{{ url_for('issued_books') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

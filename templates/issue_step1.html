@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Issue Book - Step 1{% endblock %}
+
+{% block content %}
+<div class="container form-container">
+    <div class="form-card">
+        <h1>Issue a Book</h1>
+        <p class="form-subtitle">Step 1: Enter Student & ISBN</p>
+
+        <form method="POST" class="form">
+            <div class="form-group">
+                <label for="addm_no" class="form-label">Admission Number *</label>
+                <input 
+                    type="text" 
+                    id="addm_no" 
+                    name="addm_no" 
+                    class="form-input" 
+                    placeholder="e.g., A001"
+                    required
+                    autofocus
+                >
+                <small class="form-help">Student admission number</small>
+            </div>
+
+<div class="form-group">
+    <label for="isbn_no" class="form-label">ISBN *</label>
+
+    <div class="isbn-row">
+        <input
+            type="text"
+            id="isbn_no"
+            name="isbn_no"
+            class="form-input"
+            placeholder="e.g., 9780134685991"
+            required
+        >
+        <button type="button" class="btn btn-outline" onclick="openScanner()">
+            Scan
+        </button>
+    </div>
+
+    <small class="form-help">
+        Enter manually or scan barcode
+    </small>
+</div>
+
+<!-- Barcode Scanner Modal -->
+<div id="scannerModal" class="hidden">
+  <!-- processed preview -->
+  <canvas id="scannerCanvas" style="width:100%;max-width:400px;"></canvas>
+</div>
+
+<!-- keep your ISBN input -->
+<input type="text" id="isbn_no" />
+
+
+
+<!-- Scanner modal -->
+<div id="scannerModal" class="hidden">
+    <div class="scanner-container">
+        <video id="scannerVideo" autoplay playsinline></video>
+    </div>
+</div>
+
+<input type="text" id="isbn_no" />
+
+    </div>
+</div>
+
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Next</button>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

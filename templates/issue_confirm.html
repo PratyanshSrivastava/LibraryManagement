@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Issue Book - Confirm{% endblock %}
+
+{% block content %}
+<div class="container form-container">
+    <div class="form-card">
+        <h1>Confirm Book Issue</h1>
+        <p class="form-subtitle">Step 2: Verify Details</p>
+
+        <div class="info-section">
+            <h2>Student Information</h2>
+            {% if student %}
+            <div class="info-box">
+                <p><strong>Name:</strong> {{ student.fullname }}</p>
+                <p><strong>Admission No:</strong> {{ student.addm_no }}</p>
+                <p><strong>Class:</strong> {{ student.class }} - {{ student.section }}</p>
+                <p><strong>Contact:</strong> {{ student.phoneno or 'N/A' }}</p>
+            </div>
+            {% else %}
+            <p class="error">Student not found.</p>
+            {% endif %}
+        </div>
+
+        <div class="info-section">
+            <h2>Book Information</h2>
+            {% if book %}
+            <p class="info-text"><strong>ISBN:</strong> {{ isbn_no }}</p>
+            <p class="info-text"><strong>Source:</strong> Open Library (auto-fetched)</p>
+            {% else %}
+            <p class="info-text"><strong>ISBN:</strong> {{ isbn_no }}</p>
+            <p class="info-text"><strong>Note:</strong> Book not found in Open Library. Enter details manually.</p>
+            {% endif %}
+        </div>
+
+        <form method="POST" class="form">
+            <div class="form-group">
+                <label for="book_title" class="form-label">Book Title *</label>
+                <input 
+                    type="text" 
+                    id="book_title" 
+                    name="book_title" 
+                    class="form-input" 
+                    value="{% if book %}{{ book.title }}{% endif %}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="book_author" class="form-label">Author</label>
+                <input 
+                    type="text" 
+                    id="book_author" 
+                    name="book_author" 
+                    class="form-input" 
+                    value="{% if book %}{{ book.author }}{% endif %}"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="book_publisher" class="form-label">Publisher</label>
+                <input 
+                    type="text" 
+                    id="book_publisher" 
+                    name="book_publisher" 
+                    class="form-input" 
+                    value="{% if book %}{{ book.publisher }}{% endif %}"
+                >
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Confirm & Issue</button>
+                <a href="{{ url_for('issue_step1') }}" class="btn btn-secondary">Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Issued Books - Library System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Issued Books</h1>
+
+    <div class="tabs-container">
+        <div class="tabs">
+            <a href="?status=all" class="tab-link {% if not status_filter or status_filter == 'all' %}active{% endif %}">All</a>
+            <a href="?status=returned" class="tab-link {% if status_filter == 'returned' %}active{% endif %}">Returned</a>
+            <a href="?status=overdue" class="tab-link {% if status_filter == 'overdue' %}active{% endif %}">Overdue</a>
+            <a href="?status=fined" class="tab-link {% if status_filter == 'fined' %}active{% endif %}">Fined</a>
+        </div>
+    </div>
+
+    {% if books %}
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Admission</th>
+                    <th>Student Name</th>
+                    <th>Book Title</th>
+                    <th>ISBN</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Fine (₹)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr class="status-{{ book.status }}">
+                    <td>{{ book.addm_no }}</td>
+                    <td>{{ book.book_title }}</td>
+                    <td>{{ book.book_author or 'N/A' }}</td>
+                    <td><code>{{ book.isbn_no }}</code></td>
+                    <td>{{ book.issue_date.strftime('%Y-%m-%d') if book.issue_date else 'N/A' }}</td>
+                    <td>{{ book.return_date.strftime('%Y-%m-%d') if book.return_date else 'N/A' }}</td>
+                    <td>
+                        <span class="badge badge-{{ book.status }}">
+                            {{ book.status.upper() }}
+                        </span>
+                    </td>
+                    <td>{{ book.calculated_fine or 0 }}</td>
+                    <td>
+                        {% if book.status != 'returned' %}
+                        <a href="{{ url_for('extend_book', book_id=book.id) }}" class="action-link">Extend</a>
+                        <form method="POST" action="{{ url_for('return_book', book_id=book.id) }}" style="display:inline;">
+                            <button type="submit" class="action-link" onclick="return confirm('Mark as returned?')">Return</button>
+                        </form>
+                        {% else %}
+                        <span class="text-muted">Returned</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination">
+        {% if page > 1 %}
+            <a href="?status={{ status_filter }}&page=1" class="btn btn-secondary btn-sm">First</a>
+            <a href="?status={{ status_filter }}&page={{ page - 1 }}" class="btn btn-secondary btn-sm">Prev</a>
+        {% endif %}
+
+        <span class="pagination-info">Page {{ page }} of {{ total_pages }} ({{ total }} total)</span>
+
+        {% if page < total_pages %}
+            <a href="?status={{ status_filter }}&page={{ page + 1 }}" class="btn btn-secondary btn-sm">Next</a>
+            <a href="?status={{ status_filter }}&page={{ total_pages }}" class="btn btn-secondary btn-sm">Last</a>
+        {% endif %}
+    </div>
+    {% else %}
+    <p class="no-data">No issued books found.</p>
+    {% endif %}
+
+    <div class="form-actions">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}
